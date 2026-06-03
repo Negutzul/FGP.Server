@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using FGP.Server.Data;
 using FGP.Server.Models;
 
@@ -66,6 +67,10 @@ public class PullRequestsController : ControllerBase
             _db.SaveChanges();
 
             return Ok(new { Message = message, PrId = id });
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("This PR was already merged by another user.");
         }
         catch (Exception ex)
         {

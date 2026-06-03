@@ -22,5 +22,9 @@ public class AppDbContext : DbContext
             modelBuilder.Entity<Branch>()
                 .Property(b => b.HeadHash)
                 .IsConcurrencyToken();
+
+            modelBuilder.Entity<PullRequest>()
+                .Property(p => p.Version)
+                .IsConcurrencyToken();
         }
 }

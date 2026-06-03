@@ -17,6 +17,9 @@ public class PullRequest
 
     public string CreatedBy { get; set; } = "Anonymous";
     public string? MergedBy { get; set; }
+
+    // Concurrency token — auto-incremented by EF on each update
+    public int Version { get; set; }
 }
 
 // The form users fill out to create a PR
